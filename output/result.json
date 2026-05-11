@@ -1,0 +1,45 @@
+{
+    "total_students": 10000,
+    "top_10": [
+        {
+            "student_id": "S00001",
+            "final_exam_score": "100"
+        },
+        {
+            "student_id": "S00002",
+            "final_exam_score": "100"
+        },
+        {
+            "student_id": "S00003",
+            "final_exam_score": "100"
+        },
+        {
+            "student_id": "S00004",
+            "final_exam_score": "100"
+        },
+        {
+            "student_id": "S00005",
+            "final_exam_score": "100"
+        },
+        {
+            "student_id": "S00007",
+            "final_exam_score": "100"
+        },
+        {
+            "student_id": "S00008",
+            "final_exam_score": "100"
+        },
+        {
+            "student_id": "S00009",
+            "final_exam_score": "100"
+        },
+        {
+            "student_id": "S00011",
+            "final_exam_score": "100"
+        },
+        {
+            "student_id": "S00013",
+            "final_exam_score": "100"
+        }
+    ]
+}

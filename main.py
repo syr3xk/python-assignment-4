@@ -1,61 +1,50 @@
+from analytics import (
+    FileManager,
+    DataLoader,
+    ResultSaver,
+    Report
+)
+
+from analytics.analyser import (
+    TopStudentsAnalyser,
+    DataAnalyser
+)
 
 
-customer_name = input("Enter customer name: ")
+def main():
 
-subtotal = 0.0
-item_count = 0
+    filename = "global_university_students_performance_habits_10000.csv"
 
-while True:
-    item_name = input("Enter item name (or 'done' to finish): ")
-    
-    if item_name.lower() == "done":
-        break
-    
-    price = float(input("Enter price: "))
-    
-    subtotal += price
-    item_count += 1
+    fm = FileManager(filename)
 
-print(f"Customer : {customer_name.upper()}")
-print(f"Items : {item_count}")
-print(f"Subtotal : {subtotal} KZT")
+    if not fm.check_file():
+        return
 
+    fm.create_output_folder()
 
-hour = int(input("Enter current hour (0-23): "))
+    dl = DataLoader(filename)
 
-print("-" * 30)
+    dl.load()
+    dl.preview()
 
-if 6 <= hour < 12:
-    discount_rate = 0.10
-    label = "Morning discount"
-elif 12 <= hour < 17:
-    discount_rate = 0.0
-    label = "No discount"
-elif 17 <= hour < 22:
-    discount_rate = 0.05
-    label = "Evening discount"
-else:
-    print("Time period : Closed")
-    print("Cafe is closed. No billing available.")
-    exit()
+    analyser = TopStudentsAnalyser(dl.students)
 
-discount = subtotal * discount_rate
-after_discount = subtotal - discount
-tip = after_discount * 0.10
-total = after_discount + tip
+    print("\nRunning analyser:\n")
 
-print(f"Time period : {label}")
-print(f"Discount : {discount} KZT")
-print(f"Tip (10%) : {tip} KZT")
-print(f"Total : {total} KZT")
-print("-" * 30)
+    print(analyser)
+
+    analyser.analyse()
+    analyser.print_results()
+
+    saver = ResultSaver(
+        analyser.result,
+        "output/result.json"
+    )
+
+    report = Report(analyser, saver)
+
+    report.generate()
 
 
-print(f"Name uppercase : {customer_name.upper()}")
-print(f"Name lowercase : {customer_name.lower()}")
-print(f"Name length : {len(customer_name)}")
-
-if customer_name[0].upper() == 'A' or customer_name[0].upper() == 'S':
-    print("VIP customer")
-else:
-    print("Regular customer")
+if __name__ == "__main__":
+    main()
